@@ -1,0 +1,110 @@
+:root {
+  --bg: #eef3ee;
+  --card: #ffffff;
+  --ink: #1d2b24;
+  --muted: #6b7c73;
+  --line: #dbe5de;
+  --accent: #1f7a5a;
+  --accent-dark: #165942;
+  --danger: #c0392b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 8px 30px rgba(20, 50, 35, 0.08);
+  align-self: flex-start;
+}
+
+h1 { font-size: 1.7rem; }
+.counter { color: var(--muted); margin-top: 4px; font-size: 0.95rem; }
+
+.add-row { display: flex; gap: 8px; margin: 22px 0 14px; }
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+input[type="text"]:focus { border-color: var(--accent); }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+}
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+#addBtn {
+  background: var(--accent);
+  color: #fff;
+  padding: 0 18px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+#addBtn:hover { background: var(--accent-dark); }
+
+.filters { display: flex; gap: 6px; margin-bottom: 14px; }
+.filter {
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  border: 1.5px solid var(--line);
+}
+.filter.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.task-list { list-style: none; }
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.task input[type="checkbox"] {
+  width: 20px; height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.task span { flex: 1; word-break: break-word; }
+.task.done span { text-decoration: line-through; color: var(--muted); }
+
+.task .del {
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 4px 8px;
+}
+.task .del:hover { color: var(--danger); }
+
+.empty { text-align: center; color: var(--muted); padding: 28px 0; }
+
+footer { margin-top: 16px; text-align: right; }
+.link-btn { background: none; color: var(--muted); font-size: 0.9rem; text-decoration: underline; }
+.link-btn:hover { color: var(--danger); }
+
+@media (max-width: 420px) {
+  .app { padding: 22px 16px; }
+}
